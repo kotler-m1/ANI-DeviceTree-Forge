@@ -1,0 +1,21 @@
+# Generated & live-patched by ANI-DeviceTree-Forge
+# Device: LAVA LAVA LXX521 (lxx521) | Layout: A/B
+# Goal: Boot + Touch + ADB + OTG/SD + Flashing.
+# NOTE: FBE /data decryption flags are preserved as comments below for manual bringup.
+#
+# <src>                                         <mnt_point>            <type>  <mnt_flags>                                 <fs_mgr_flags>
+system                                           /system                erofs   ro                                          wait,slotselect,logical,first_stage_mount
+system_ext                                       /system_ext            erofs   ro                                          wait,slotselect,logical,first_stage_mount
+vendor                                           /vendor                erofs   ro                                          wait,slotselect,logical,first_stage_mount
+product                                          /product               erofs   ro                                          wait,slotselect,logical,first_stage_mount
+vendor_dlkm                                      /vendor_dlkm           erofs   ro                                          wait,slotselect,logical,first_stage_mount
+odm_dlkm                                         /odm_dlkm              erofs   ro                                          wait,slotselect,logical,first_stage_mount
+system_dlkm                                      /system_dlkm           erofs   ro                                          wait,slotselect,logical,first_stage_mount
+/dev/block/by-name/metadata                      /metadata              f2fs    noatime,nosuid,nodev,discard                wait,check,formattable,first_stage_mount
+# [FBE stock flags for /data]: fileencryption=aes-256-xts:aes-256-cts:v2,keydirectory=/metadata/vold/metadata_encryption
+/dev/block/by-name/userdata                      /data                  f2fs    noatime,nosuid,nodev,discard,noflush_merge,fsync_mode=nobarrier,reserve_root=134217,resgid=1065,inlinecrypt wait,check,formattable,latemount,resize,fsverity
+/dev/block/by-name/persist                       /mnt/vendor/persist    ext4    noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc wait,check,formattable
+# [FBE stock flags for auto]: encryptable=userdata
+/dev/block/by-name/misc                          /misc                  emmc    defaults                                    defaults
+# [FBE stock flags for auto]: encryptable=userdata
+# [FBE stock flags for auto]: encryptable=userdata

@@ -1,0 +1,7 @@
+PRODUCT_MAKEFILES := \
+    $(LOCAL_DIR)/twrp_lxx521.mk
+
+COMMON_LUNCH_CHOICES := \
+    twrp_lxx521-user \
+    twrp_lxx521-userdebug \
+    twrp_lxx521-eng
