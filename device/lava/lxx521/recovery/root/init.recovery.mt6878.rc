@@ -1,0 +1,2 @@
+# Platform fallback stub when kernel sets ro.hardware=mt6878
+import /init.recovery.lxx521.rc
