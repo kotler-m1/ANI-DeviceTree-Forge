@@ -7,7 +7,7 @@
 | **Android / API** | Android 15 (SDK 35, Shipping API 35) |
 | **Kernel** | `6.1.115-android14-11-g6b18f0b574ab-ab12901745` (GKI) |
 | **Partition Layout** | Virtual A/B / Dynamic (`super`) |
-| **Recovery Flavor** | `aera` (`twrp_lxx521`) |
+| **Recovery Flavor** | `orangefox` (`twrp_lxx521`) |
 | **Build Target** | `vendorbootimage` |
 | **Display** | `1080x2400` (`portrait_hdpi`) |
 | **Generator Engine** | `ANI Built-in Skeleton + Live Patcher` |

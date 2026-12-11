@@ -73,67 +73,20 @@ TW_LOAD_VENDOR_MODULES := "backlight_cooling.ko ccci_util_lib.ko cfg80211.ko cha
 AB_OTA_UPDATER := true
 ENABLE_VIRTUAL_AB := true
 
-# AERA Recovery Project (aera-16.0 / Android 16 bp2a) Flags
-include $(DEVICE_PATH)/aera_lxx521.mk
-ALLOW_MISSING_DEPENDENCIES := true
-BUILD_BROKEN_DUP_RULES := true
-BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
-BUILD_BROKEN_PLUGIN_VALIDATION := soong-libaosprecovery_defaults soong-libguitwrp_defaults soong-libminuitwrp_defaults soong-vold_defaults
-# Ensure libincfs.so, libnativewindow.so & secureclock-V1-ndk.so are always relinked into recovery
-AERA_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += $(TARGET_OUT_SHARED_LIBRARIES)/libincfs.so
-AERA_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += $(TARGET_OUT_SHARED_LIBRARIES)/libnativewindow.so
-AERA_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += $(TARGET_OUT_SHARED_LIBRARIES)/android.hardware.security.secureclock-V1-ndk.so
-AERA_THEME := portrait_hdpi
-AERA_UI_ADAPTIVE_RESOLUTION := true
-AERA_FRAMERATE := 120
-AERA_INCLUDE_REPACKTOOLS := true
-AERA_INCLUDE_RESETPROP := true
-AERA_INCLUDE_LIBRESETPROP := true
-AERA_INCLUDE_LPDUMP := true
-AERA_INCLUDE_LPTOOLS := true
-AERA_INCLUDE_FASTBOOTD := true
-AERA_INCLUDE_LOGCAT := true
-AERA_INCLUDE_7ZA := true
-AERA_INCLUDE_ZSTD := true
-AERA_NO_SCREEN_BLANK := true
-AERA_USE_DMCTL := true
-AERA_SKIP_ADDITIONAL_FSTAB := true
-# Prevent anti-rollback mismatch on Android 16/17 vendor partitions (OnePlus 15 AERA parity)
-PLATFORM_VERSION := 99.87.36
-PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
-PLATFORM_SECURITY_PATCH := 2099-12-31
-VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
-BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
-# Stability & clean runtime parity with official OnePlus 15 (infiniti) AERA port
-AERA_EXCLUDE_APEX := true
-AERA_USE_SERIALNO_PROPERTY_FOR_DEVICE_ID := true
-AERA_USE_TOOLBOX := true
-AERA_INPUT_BLACKLIST := "hbtp_vm"
-RECOVERY_SDCARD_ON_DATA := true
-AERA_ENABLE_FS_COMPRESSION := true
-AERA_COPY_RUNTIME_TO_RAM := 1
-AERA_NO_RELOAD_AFTER_DECRYPTION := 1
-# FBE /data Decryption (opt-in via --enable-fbe)
-BOARD_USES_METADATA_PARTITION := true
-AERA_INCLUDE_CRYPTO := true
-AERA_INCLUDE_CRYPTO_FBE := true
-AERA_INCLUDE_FBE_METADATA_DECRYPT := true
-AERA_USE_FSCRYPT_POLICY := 2
-TW_INCLUDE_CRYPTO := true
-TW_INCLUDE_CRYPTO_FBE := true
-TW_INCLUDE_FBE_METADATA_DECRYPT := true
-TW_USE_FSCRYPT_POLICY := 2
-# Use device ConfigFS init.recovery.usb.rc instead of legacy android_usb default
-AERA_EXCLUDE_DEFAULT_USB_INIT := true
-TW_EXCLUDE_DEFAULT_USB_INIT := true
-BOARD_INCLUDE_RECOVERY_RAMDISK_IN_VENDOR_BOOT := true
-BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
-BOARD_RAMDISK_USE_LZ4 := true
-TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
-AERA_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
-AERA_MAX_BRIGHTNESS := 2047
-AERA_DEFAULT_BRIGHTNESS := 1023
-BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
-TARGET_COPY_OUT_VENDOR := vendor
-AERA_LOAD_VENDOR_MODULES := "backlight_cooling.ko ccci_util_lib.ko cfg80211.ko charger_cooling.ko connfem.ko cpuqos_v3.ko focaltech_tp.ko gz_trusty_mod.ko mtk_battery_oc_throttling.ko mtk_ccuv.ko mtk_gpu_hal.ko mtk_ioctl_powerhal.ko mtk_ioctl_touch_boost.ko mtk_low_battery_throttling.ko mtk-mbox.ko mtk_mdpm.ko mtk_perf_ioctl.ko mtk-scp-ultra.ko pmic_temp.ko rps_perf.ko wmt_chrdev_wifi_connac2.ko ccci_auxadc.ko mac80211.ko gz_ipc_mod.ko mtk-vmm-isp71-regulator.ko connadp.ko mtk_dynamic_loading_throttling.ko mtk_rpmsg_mbox.ko ccmni.ko mtk_u_ether.ko gz_tz_system.ko mtk_pbm.ko mtk_tinysys_ipi.ko mtk_usb_f_rndis.ko cmdq-sec-drv.ko tmem_ffa.ko ccci_md_all.ko gpueb.ko scp.ko mtk_sec_heap.ko c2k_usb.ko conninfra.ko mddp.ko mtk-pmic-oc-debug.ko mtk_gpufreq_wrapper.ko mtk-scp-audiocommon.ko mtk_disp_sec.ko c2k_usb_f_via_atc.ko c2k_usb_f_via_ets.ko wlan_drv_gen4m_6878.ko thermal_interface.ko audio_ipi.ko cpufreq_sugov_ext.ko snd-soc-audiodsp-common.ko cpudvfs.ko snd-soc-mtk-common.ko powerhal_cpu_ctrl.ko usb_offload.ko scheduler.ko touch_boost.ko"
-AERA_LOAD_VENDOR_MODULES_EXCLUDE_GKI := true
+# OrangeFox Recovery Project Flags
+OF_MAINTAINER := kotler
+OF_SCREEN_H := 2400
+OF_AB_DEVICE := 1
+OF_VIRTUAL_AB_DEVICE := 1
+OF_USE_MAGISKBOOT := 1
+OF_USE_MAGISKBOOT_FOR_ALL_PATCHES := 1
+OF_DONT_PATCH_ENCRYPTED_DEVICE := 1
+OF_NO_TREBLE_COMPATIBILITY_CHECK := 1
+FOX_USE_TWRP_RECOVERY_IMAGE_BUILDER := 1
+FOX_ENABLE_APP_MANAGER := 1
+FOX_USE_BASH_SHELL := 1
+FOX_ASH_IS_BASH := 1
+FOX_USE_TAR_BINARY := 1
+FOX_USE_SED_BINARY := 1
+FOX_USE_XZ_UTILS := 1
+FOX_USE_ZSTD_BINARY := 1
